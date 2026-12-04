@@ -75,15 +75,15 @@ It should stay one A4 page. The print styles are under `@media print` in `index.
 
 ## Publishing
 
-Commit and push to `main`, and GitHub Pages publishes within a minute or two.
+The repo is `belwhiter11/annabelwhiter.com` on GitHub. Commit and push to `main`, and GitHub Pages
+publishes within a minute or two. Settings → Pages: deploy from `main`, `/ (root)`, custom domain annabelwhiter.com,
+"Enforce HTTPS" ticked.
 
-DNS at Porkbun for annabelwhiter.com:
+DNS at Porkbun for annabelwhiter.com (her Porkbun account):
 
 - `A` records for `annabelwhiter.com`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-- `CNAME` for `www`: the GitHub Pages host of the account that owns the repo (`<account>.github.io`)
-
-If the repo moves to her own GitHub account (repo Settings → Transfer), change the `www` CNAME to her
-`<account>.github.io`. Then check that Settings → Pages still shows annabelwhiter.com with "Enforce HTTPS" ticked.
+- `CNAME` for `www`: `belwhiter11.github.io`
+- Leave the `MX`, SPF `TXT` and `_acme-challenge` records alone. They run Porkbun's email forwarding and certificates.
 
 ## Still to do
 
