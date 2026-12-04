@@ -8,7 +8,7 @@ at https://annabelwhiter.com (domain registered at Porkbun).
 - `index.html`: the whole site: styles, content and script.
 - `images/<project>/`: full images (2400px on the long edge). `images/<project>/thumbs/`: small copies for the grid.
 - `cv.pdf`: the CV download, printed from the Info page (see below).
-- `logo.svg`: the hand-drawn house logo on its own (for email signatures, folios). `favicon.svg`: the tab icon.
+- `logo.svg`: the hand-drawn house logo on its own (for email signatures, folios). `favicon.svg` and `favicon.ico`: the tab icon (the house on a white square, line thickened to read at 16px). `apple-touch-icon.png`: the icon for iPhone home screens and Safari bookmarks.
 - `CNAME`: the custom domain for GitHub Pages. Keep it, or the domain stops working.
 - `.nojekyll`, `robots.txt`, `sitemap.xml`: hosting and search engine housekeeping.
 
