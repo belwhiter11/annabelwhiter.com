@@ -50,7 +50,7 @@ Phone photos can carry GPS location in their metadata, so strip it before publis
   the cell width, portrait 4:5 at 2/3, square at 1/2. Thumbnails are cropped to fill that shape, while project pages
   show every image whole. The S/M/L cell sizes are `CELL` in the script. `--lead` is the white space under the header.
 - Logo: the house is traced from her sketch, stored as `LOGO` in the script. On the first visit of a session it draws
-  itself in the middle of the screen, then settles beside her name. To turn that off, delete the `intro();` line at
+  itself in the middle of the screen, then settles into the top-right corner, opposite her name. To turn that off, delete the `intro();` line at
   the end of the script.
 - Pages: `#` (Work grid or Slides), `#<slug>` (a project; `#<slug>/3` opens at image 3), `#index`, `#info`.
   The old `#cv` and `#contact` links open Info.

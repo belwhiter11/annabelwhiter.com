@@ -55,9 +55,9 @@
     padding: 0 var(--pad);
   }
   header { top: 0; height: var(--top); align-items: end; padding-bottom: 12px; font-size: 15px; line-height: 1.2; }
-  .home { display: flex; align-items: flex-end; gap: 10px; }
   .mark { display: block; height: 30px; width: auto; overflow: visible; }
-  .home .mark { margin-bottom: 3px; }
+  .corner { justify-self: end; }
+  .corner .mark { margin-bottom: 3px; }
   .ink { fill: currentColor; stroke: currentColor; stroke-width: .7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
   /* ---------- Side panel ---------- */
@@ -146,13 +146,14 @@
   #intro .draw.w { animation-duration: .6s; animation-delay: 1.8s; }
   #intro.now .draw { animation: none; stroke-dashoffset: 0; }
   #intro.go { background-color: rgba(255, 255, 255, 0); pointer-events: none; }
-  html.intro header .home .mark { visibility: hidden; }
+  html.intro header .corner .mark { visibility: hidden; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
 
   @media (max-width: 860px) {
     :root { --pad: 14px; --top: 0px; --gap: 12px; --lead: 30px; }
     header { position: sticky; height: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; padding: 12px var(--pad) 10px; }
-    header .home { grid-column: 1 / -1; }
+    header .home { grid-column: 1 / 3; }
+    header .corner { grid-row: 1; grid-column: 3; }
     aside { position: static; width: auto; padding: 12px var(--pad) 0; gap: 16px; }
     aside .foot { display: none; }
     main { margin-left: 0; padding: 0 var(--pad) calc(var(--bot) + 20px); min-height: 0; }
@@ -197,6 +198,7 @@
   <a href="#" id="nav-work">Work</a>
   <a href="#index" id="nav-index">Index</a>
   <a href="#info" id="nav-info">Info</a>
+  <a href="#" class="corner" id="corner" aria-label="Home"></a>
 </header>
 
 <aside>
@@ -369,7 +371,7 @@ const LOGO = {
 };
 const markSVG = () => `<svg class="mark" viewBox="${LOGO.vb}" aria-hidden="true"><path class="ink" fill-rule="evenodd" d="${LOGO.d}"/></svg>`;
 
-// First visit only: a white screen where the house draws itself, then it settles into the header.
+// First visit only: a white screen where the house draws itself, then it settles into the top-right corner.
 // Click or press a key to skip. Skipped for people who have asked their device for less motion.
 function intro() {
   try { if (sessionStorage.getItem("aw-intro")) return; sessionStorage.setItem("aw-intro", "1"); } catch (e) {}
@@ -387,7 +389,7 @@ function intro() {
     if (done) return; done = true; clearTimeout(timer);
     removeEventListener("keydown", settle);
     el.classList.add("now");
-    const a = svg.getBoundingClientRect(), b = $("#site-name .mark").getBoundingClientRect();
+    const a = svg.getBoundingClientRect(), b = $("#corner .mark").getBoundingClientRect();
     svg.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.height / a.height})`;
     el.classList.add("go");
     setTimeout(() => { root.classList.remove("intro"); el.remove(); }, 950);
@@ -603,8 +605,9 @@ function render(keep) {
   if (!(p && sub)) window.scrollTo(0, 0);
 }
 
-$("#site-name").innerHTML = markSVG() + `<span>${esc(SITE.initials)}: ${esc(SITE.name)}</span>`;
-$("#site-name").setAttribute("aria-label", `${SITE.name}, home`);
+$("#site-name").textContent = `${SITE.initials}: ${SITE.name}`;
+$("#corner").innerHTML = markSVG();
+$("#corner").setAttribute("aria-label", `${SITE.name}, home`);
 $("#b1").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
 addEventListener("hashchange", () => render());
 render();
