@@ -1,0 +1,92 @@
+# annabelwhiter.com
+
+Annabel Whiter's architecture portfolio. One static page, no build step, hosted on GitHub Pages
+at https://annabelwhiter.com (domain registered at Porkbun).
+
+## Files
+
+- `index.html`: the whole site: styles, content and script.
+- `images/<project>/`: full images (2400px on the long edge). `images/<project>/thumbs/`: small copies for the grid.
+- `cv.pdf`: the CV download, printed from the Info page (see below).
+- `logo.svg`: the hand-drawn house logo on its own (for email signatures, folios). `favicon.svg`: the tab icon.
+- `CNAME`: the custom domain for GitHub Pages. Keep it, or the domain stops working.
+- `.nojekyll`, `robots.txt`, `sitemap.xml`: hosting and search engine housekeeping.
+
+## Editing content
+
+All text and images come from the block marked `EDIT HERE` near the top of the `<script>` in `index.html`:
+
+- `SITE`: name, role, email, Instagram, LinkedIn, the short bio and the acknowledgement of Country.
+- `INFO`: the Info page (experience, education, awards, software, languages). Rows are `[when, what, where]`.
+- `PROJECTS`: one entry per project, in the order shown. Fields:
+  - `n`, `slug` (the web address, e.g. `#skyward`), `title`, `kind` (shown in the Index), `year`
+  - `caption`: one plain line under the title (studio, tutors, place)
+  - `provocation` (optional) and `body`: the project text, one string per paragraph
+  - `images`: `["folder/file.jpg", "Caption"]` pairs. The first image is the cover. An empty list shows a "To come" tile.
+
+Keep the voice plain and short. The site is meant to read like an architect's portfolio, not an interactive CV.
+
+## Adding images
+
+For each new image, in `images/<project>/`:
+
+```bash
+# full size: 2400px long edge, JPEG, sRGB (converts CMYK print files too)
+sips -s format jpeg -s formatOptions 80 -Z 2400 --matchTo "/System/Library/ColorSync/Profiles/sRGB Profile.icc" SOURCE --out images/<project>/<name>.jpg
+# thumbnail for the grid, same file name
+sips -s format jpeg -s formatOptions 72 -Z 640 images/<project>/<name>.jpg --out images/<project>/thumbs/<name>.jpg
+```
+
+Then add `["<project>/<name>.jpg", "Caption"]` to that project's `images` list.
+
+Phone photos can carry GPS location in their metadata, so strip it before publishing. Converting to BMP and back with
+`sips` drops it. Trim big white margins off drawings so they fill the frame.
+
+## Design notes
+
+- Font: Newsreader (free, Google Fonts), set as `--serif`. It stands in for Tiempos Text (Klim, paid). If she buys
+  the web licence, self-host the files and change `--serif`.
+- Grid: works like kkap.au. Square cells with no gaps, and each image centred in a set shape: landscape 3:2 at 3/4 of
+  the cell width, portrait 4:5 at 2/3, square at 1/2. Thumbnails are cropped to fill that shape, while project pages
+  show every image whole. The S/M/L cell sizes are `CELL` in the script. `--lead` is the white space under the header.
+- Logo: the house is traced from her sketch, stored as `LOGO` in the script. On the first visit of a session it draws
+  itself in the middle of the screen, then settles beside her name. To turn that off, delete the `intro();` line at
+  the end of the script.
+- Pages: `#` (Work grid or Slides), `#<slug>` (a project; `#<slug>/3` opens at image 3), `#index`, `#info`.
+  The old `#cv` and `#contact` links open Info.
+
+## Preview
+
+```bash
+python3 -m http.server 4317
+```
+
+Then open http://localhost:4317. `.claude/launch.json` has the same command for Claude's browser preview.
+
+## Updating the CV PDF
+
+After changing `SITE` or `INFO`, with the preview server running:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/cv.pdf" "http://localhost:4317/#info"
+```
+
+It should stay one A4 page. The print styles are under `@media print` in `index.html`.
+
+## Publishing
+
+Commit and push to `main`, and GitHub Pages publishes within a minute or two.
+
+DNS at Porkbun for annabelwhiter.com:
+
+- `A` records for `annabelwhiter.com`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+- `CNAME` for `www`: the GitHub Pages host of the account that owns the repo (`<account>.github.io`)
+
+If the repo moves to her own GitHub account (repo Settings → Transfer), change the `www` CNAME to her
+`<account>.github.io`. Then check that Settings → Pages still shows annabelwhiter.com with "Enforce HTTPS" ticked.
+
+## Still to do
+
+- Images for Skyward, Open Span and A Gentle Home (they show "To come" for now).
+- Check the image captions. Most were written from file names.
+- Check spellings: Programa, Armagh, Lerderderg, Riddell.
