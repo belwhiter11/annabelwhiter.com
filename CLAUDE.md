@@ -36,7 +36,7 @@ All text and images come from the block marked `EDIT HERE` near the top of the `
 - `SITE`: name, role, email, Instagram, LinkedIn, the short bio and the acknowledgement of Country.
 - `INFO`: the Info page (experience, education, awards, software, languages). Rows are `[when, what, where]`.
 - `PROJECTS`: one entry per project, in the order shown. Fields:
-  - `n`, `slug` (the web address, e.g. `#skyward`), `title`, `kind` (shown in the Index), `year`
+  - `n`, `slug` (the web address, e.g. `#skyward`), `title`, `kind` (studio or subject, not shown on the site for now), `year`
   - `caption`: one plain line under the title (studio, tutors, place)
   - `provocation` (optional) and `body`: the project text, one string per paragraph
   - `images`: `["folder/file.jpg", "Caption"]` pairs. The first image is the cover. An empty list shows a "To come" tile.
@@ -71,8 +71,8 @@ diagrams and models. Run `python3 tools/check-images.py` afterwards.
 - Logo: the house is traced from her sketch, stored as `LOGO` in the script. On the first visit of a session it draws
   itself in the middle of the screen, then settles into the top-right corner, opposite her name. To turn that off,
   delete the `intro();` line at the end of the script.
-- Pages: `#` (Work grid or Slides), `#<slug>` (a project; `#<slug>/3` opens at image 3), `#index`, `#info`.
-  The old `#cv` and `#contact` links open Info.
+- Pages: `#` (Work grid or Slides), `#<slug>` (a project; `#<slug>/3` opens at image 3), `#info`.
+  The old `#cv` and `#contact` links open Info, and the old `#index` link opens Work (the Index page was removed).
 - Keep it plain: black on white, one typeface, no colour accents, no animation beyond the logo intro.
 
 ## Preview
@@ -110,6 +110,6 @@ Settings → Collaborators.
 
 ## Still to do
 
-- Images for Skyward, Open Span and A Gentle Home (they show "To come" for now).
 - Check the image captions. Most were written from file names.
+- Skyward images were cut from the group's A1 sheets (PDF). Swap in her own exports if she has better ones.
 - Check spellings: Programa, Armagh, Lerderderg, Riddell.

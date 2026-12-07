@@ -58,7 +58,7 @@
   }
   header { top: 0; height: var(--top); align-items: end; padding-bottom: 12px; font-size: 15px; line-height: 1.2; }
   .mark { display: block; height: 30px; width: auto; overflow: visible; }
-  .corner { justify-self: end; }
+  .corner { grid-column: 5; justify-self: end; }
   .corner .mark { margin-bottom: 3px; }
   .ink { fill: currentColor; stroke: currentColor; stroke-width: .7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
@@ -104,7 +104,6 @@
   #card .ci { height: 170px; margin: 10px 0; display: flex; align-items: center; justify-content: center; }
   #card .ci img { max-width: 100%; max-height: 100%; display: block; }
   #card .ci .tocome { font-size: 14px; }
-  #peek { position: fixed; z-index: 30; width: 220px; pointer-events: none; display: none; }
 
   /* ---------- Slides: one image per screen ---------- */
   html.snap { scroll-snap-type: y proximity; }
@@ -118,11 +117,6 @@
   .nextp { justify-content: center; }
   .nextp a { display: block; font-size: 26px; line-height: 1.15; }
 
-  /* ---------- Index ---------- */
-  .idx { padding: var(--lead) 0 70px; max-width: 900px; }
-  .idx a { display: grid; grid-template-columns: 34px minmax(180px, 1.4fr) minmax(0, 1fr) 44px; gap: 16px; padding: 4px 0; border-bottom: 1px solid var(--rule); }
-  .idx a:first-child { border-top: 1px solid var(--rule); }
-  .idx a span:last-child { text-align: right; }
 
   /* ---------- Info ---------- */
   .info { max-width: 700px; padding: var(--lead) 0 80px; }
@@ -165,19 +159,17 @@
     .unit { width: 100%; }
     #bar { grid-template-columns: auto 1fr auto; column-gap: 12px; }
     #bar .b1, #bar .b4 { display: none; }
-    #card, #peek { display: none !important; }
+    #card { display: none !important; }
     .field[data-size=s] { grid-template-columns: repeat(3, 1fr); }
     .field[data-size=m] { grid-template-columns: repeat(2, 1fr); }
     .field[data-size=l] { grid-template-columns: 1fr; }
-    .idx a { grid-template-columns: 28px 1fr 40px; }
-    .idx a > :nth-child(3) { display: none; }
     .info section, .info .r { grid-template-columns: 1fr; gap: 2px; }
   }
 
   /* ---------- Print: the Info page becomes a one-page CV ---------- */
   @media print {
     @page { size: A4; margin: 18mm 18mm 16mm; }
-    header, aside, #bar, #card, #peek, #intro, .noprint { display: none !important; }
+    header, aside, #bar, #card, #intro, .noprint { display: none !important; }
     html, body { background: #fff; }
     body { font-size: 10.5pt; }
     main { margin: 0; padding: 0; min-height: 0; }
@@ -198,7 +190,6 @@
 <header>
   <a href="#" class="home" id="site-name">AW: Annabel Whiter</a>
   <a href="#" id="nav-work">Work</a>
-  <a href="#index" id="nav-index">Index</a>
   <a href="#info" id="nav-info">Info</a>
   <a href="#" class="corner" id="corner" aria-label="Home"></a>
 </header>
@@ -244,16 +235,16 @@ const SITE = {
 const INFO = {
   experience: [
     ["2026 –", "Graduate of Architecture", "Studio Kennon, Melbourne"],
-    ["2024 – 2026", "Architectural Pre-Graduate", "Studio Kennon, Melbourne"]
+    ["2024 – 2026", "Junior Architectural Designer", "Studio Kennon, Melbourne"]
   ],
   education: [
-    ["2024 – 2026", "Master of Architecture, First Class Honours", "The University of Melbourne"],
-    ["2022 – 2024", "Bachelor of Design, Architecture", "The University of Melbourne"]
+    ["2025 – 2026", "Master of Architecture, First Class Honours", "The University of Melbourne"],
+    ["2021 – 2024", "Bachelor of Design, Architecture", "The University of Melbourne"]
   ],
   awards: [
-    ["2025", "Woods Bagot Student Project, First Prize", "Weaving Stories of Change"]
+    ["2025", "Woods Bagot Student Project, First Prize", "A Gentle Home"]
   ],
-  software: "Revit, Rhinoceros, AutoCAD, SketchUp, Enscape, V-Ray, Adobe Suite, Programa",
+  software: "Revit, Rhinoceros, AutoCAD, SketchUp, Enscape, V-Ray, Adobe Suite, Bluebeam, Microsoft Office, Programa",
   languages: "English, German"
 };
 
@@ -340,7 +331,29 @@ const PROJECTS = [
       "The softened, rounded form began as a response to fire egress. Reducing the depth of the floor plate brought every workspace closer to the escape stairs. That practical decision became the tower's defining character, giving it a sleek silhouette that turns away from the hard edges of its neighbours.",
       "Structurally, the concrete core thins as it climbs and drops away entirely at the upper levels, freeing up lighter, more efficient hotel floors. The four mechanical levels are expressed as cross-braced bands across the façade, which also break the tower's height into a legible rhythm. The envelope draws on SOM's JTI Headquarters in Geneva for its tight, repetitive façade module."
     ],
-    images: [] },
+    images: [
+      ["skyward/render-street.jpg", "Street view, render"],
+      ["skyward/render-river.jpg", "From the Yarra, render"],
+      ["skyward/render-skyline.jpg", "Skyline, render"],
+      ["skyward/render-facade-01.jpg", "Façade, render"],
+      ["skyward/render-facade-02.jpg", "Façade at a mechanical floor, render"],
+      ["skyward/render-podium.jpg", "Façade above the podium, render"],
+      ["skyward/render-crown.jpg", "Looking up, render"],
+      ["skyward/render-mechanical-floor.jpg", "Mechanical floor, render"],
+      ["skyward/site-plan.jpg", "Site plan"],
+      ["skyward/site-section.jpg", "Site section"],
+      ["skyward/stacking.jpg", "Stacking elevation and floor plans"],
+      ["skyward/elevations.jpg", "North and west elevations"],
+      ["skyward/structural-sections.jpg", "Structural sections"],
+      ["skyward/structural-plans.jpg", "Structural floor plans"],
+      ["skyward/facade-details.jpg", "Façade elevations, sections and plans"],
+      ["skyward/facade-axonometrics.jpg", "Façade axonometrics"],
+      ["skyward/axonometric.jpg", "Axonometric"],
+      ["skyward/render-structure.jpg", "Structure, render"],
+      ["skyward/render-whole-tower.jpg", "Whole tower, render"],
+      ["skyward/massing-studies.jpg", "Massing studies"],
+      ["skyward/shadow-studies.jpg", "Shadow studies"]
+    ] },
 
   { n: "04", slug: "open-span", title: "Open Span", kind: "Studio D", year: "2025",
     caption: "Studio D, Flats. Tutor Kate Finning. Fitzroy, Melbourne.",
@@ -350,7 +363,25 @@ const PROJECTS = [
       "In the renovated plan, structure acts as a quiet guide. Rather than dominating the layout, its lines mark subtle thresholds where one room gives way to the next, so the dwelling unfolds as a sequence of rooms rather than a corridor with rooms off it. The new north-facing sunrooms slip in as though they had always been there. In the new dwelling, the beams and columns no longer just divide the plan; they generate it. Outer walls, openings and proportions are drawn from the rhythm of a 5 × 5 m grid. Space expands and contracts by combining bays and adding movable partitions, allowing seasonal or programmatic change. This sits between the corridor and the open plan, with rooms that are defined yet not fixed to one use.",
       "On the façade, agglomeration drives a form that feels evolved rather than invented. The grid sets the order, while some elements slip: picture windows slide off the grid, punched openings set up their own small grids, and slab edges bleed through. The stair core rises as a modest tower on the George Street corner, a faint echo of Palladio's Villa Trissino. The result is layered and legible, a continuation of what was there rather than a replacement."
     ],
-    images: [] },
+    images: [
+      ["open-span/model-interior.jpg", "Model, interior"],
+      ["open-span/render-interior.jpg", "Interior, render"],
+      ["open-span/model-living.jpg", "Model, interior"],
+      ["open-span/site-plan.jpg", "Site plan"],
+      ["open-span/typical-plans.jpg", "Typical plans, existing and proposed"],
+      ["open-span/unit-plans.jpg", "Unit plans"],
+      ["open-span/cross-section.jpg", "Cross section"],
+      ["open-span/existing-north-elevation.jpg", "North elevation, existing"],
+      ["open-span/north-elevation.jpg", "North elevation, proposed"],
+      ["open-span/george-street-elevation.jpg", "George Street elevation"],
+      ["open-span/south-west-elevation.jpg", "South-west elevation, proposed"],
+      ["open-span/south-west-renovated.jpg", "South-west elevation, renovated"],
+      ["open-span/facade-detail.jpg", "Façade detail and elevation"],
+      ["open-span/internal-elevations.jpg", "Internal elevations"],
+      ["open-span/motif.jpg", "Motif, beam and column"],
+      ["open-span/motif-detail.jpg", "Motif, detail"],
+      ["open-span/model-01.jpg", "Model, 1:60"]
+    ] },
 
   { n: "05", slug: "a-gentle-home", title: "A Gentle Home", kind: "Studio C", year: "2025",
     caption: "Studio C, Armagh Redux. Tutors Kate McMahon and Rob Nerlich. Toorak, Melbourne.",
@@ -359,7 +390,21 @@ const PROJECTS = [
       "Crisis housing often lacks privacy, warmth and cultural safety, and too often it repeats the institutional planning that compounds trauma. This project offers an alternative. It is healing-centred housing for Indigenous women and young families fleeing violence, set on the sloping, leafy grounds of the Armagh homestead in Toorak.",
       "The concept is grounded in weaving, a practice through which knowledge passes from Elder to youth. Here weaving becomes a spatial metaphor. Overlapping functions, shared thresholds and pockets of Country interlace through the plan, and the form threads gently into the slope around the existing trees. Three clusters of houses follow the contours. Private dwellings sit low for seclusion and healing, while shared spaces above bring households together in daily ritual. Rammed earth and exposed timber give the homes warmth and permanence."
     ],
-    images: [] }
+    images: [
+      ["gentle-home/render-exterior.jpg", "Between the houses, render"],
+      ["gentle-home/render-interior.jpg", "Interior, render"],
+      ["gentle-home/site-photo.jpg", "Site visit"],
+      ["gentle-home/site-plan.jpg", "Site plan"],
+      ["gentle-home/typical-plan.jpg", "Typical plan"],
+      ["gentle-home/apartment-section.jpg", "Apartment section"],
+      ["gentle-home/east-elevation.jpg", "East elevation"],
+      ["gentle-home/exploded-weaving.jpg", "Exploded axonometric, weaving"],
+      ["gentle-home/sketch-country.jpg", "Country, sketch"],
+      ["gentle-home/sketch-space-for-country.jpg", "Space for Country, sketch"],
+      ["gentle-home/sketch-privacy.jpg", "Privacy, sketch"],
+      ["gentle-home/sketch-pitched-roof.jpg", "Pitched roof, sketch"],
+      ["gentle-home/streetscapes.jpg", "Streetscapes, Glyndebourne Avenue and Kooyong Road"]
+    ] }
 ];
 /* ============================================================ */
 
@@ -453,7 +498,7 @@ $("#bar").onclick = e => {
   render(true);
 };
 
-// ---------- Hover card and index preview ----------
+// ---------- Hover card ----------
 function showCard(it, fig) {
   const im = fig.querySelector("img");
   card.innerHTML = `<div class="r"><span>${esc(it.p.title)}</span><span>${it.p.year}</span></div>
@@ -465,16 +510,6 @@ function showCard(it, fig) {
   card.style.top = Math.max(10, Math.min(innerHeight - h - 10, r.top + r.height / 2 - h / 2)) + "px";
 }
 const hideCard = () => { card.style.display = "none"; };
-const peek = document.createElement("img"); peek.id = "peek"; document.body.appendChild(peek);
-peek.onerror = () => { peek.src = ph("To come"); };
-const hidePeek = () => { peek.style.display = "none"; };
-addEventListener("mousemove", e => {
-  if (peek.style.display !== "block") return;
-  let x = e.clientX + 22, y = e.clientY + 14;
-  if (x + peek.offsetWidth > innerWidth - 12) x = e.clientX - peek.offsetWidth - 22;
-  if (y + peek.offsetHeight > innerHeight - 12) y = innerHeight - peek.offsetHeight - 12;
-  peek.style.left = x + "px"; peek.style.top = y + "px";
-});
 
 // ---------- Views ----------
 let io = null;
@@ -552,19 +587,6 @@ function viewProject(p, startAt = 0) {
   if (startAt > 0 && slides[startAt]) requestAnimationFrame(() => slides[startAt].scrollIntoView());
 }
 
-function viewIndex() {
-  renderList(null); renderAbout(null);
-  root.classList.remove("snap");
-  main.innerHTML = `<div class="idx">` + PROJECTS.map(p =>
-    `<a href="#${p.slug}" data-slug="${p.slug}"><span class="m muted">${p.n}</span><span>${esc(p.title)}</span><span class="muted">${esc(p.kind)}</span><span class="m muted">${p.year}</span></a>`).join("") + `</div>`;
-  main.querySelectorAll(".idx a").forEach(r => {
-    const p = bySlug(r.dataset.slug), c = imgsOf(p)[0];
-    r.onmouseenter = () => { hoverList(p); if (c) { peek.src = c.thumb; peek.style.display = "block"; } };
-    r.onmouseleave = () => { hoverList(null); hidePeek(); };
-  });
-  bar();
-}
-
 function viewInfo() {
   renderList(null); renderAbout(null);
   root.classList.remove("snap");
@@ -590,18 +612,16 @@ function viewInfo() {
   bar();
 }
 
-// ---------- Routing: #slug, #slug/3, #index, #info ----------
+// ---------- Routing: #slug, #slug/3, #info (old #index links open Work) ----------
 function render(keep) {
   const [r, sub] = decodeURIComponent(location.hash.slice(1)).toLowerCase().split("/");
-  hideCard(); hidePeek();
+  hideCard();
   if (io) { io.disconnect(); io = null; }
   if (!keep) state.thumbs = false;
   const p = bySlug(r), info = ["info", "cv", "contact"].includes(r);
   $("#nav-work").classList.toggle("on", r === "" || !!p);
-  $("#nav-index").classList.toggle("on", r === "index");
   $("#nav-info").classList.toggle("on", info);
-  if (r === "index") viewIndex();
-  else if (info) viewInfo();
+  if (info) viewInfo();
   else if (p) viewProject(p, sub ? Math.max(0, +sub - 1) : 0);
   else viewWork();
   if (!(p && sub)) window.scrollTo(0, 0);

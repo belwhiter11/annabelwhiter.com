@@ -8,7 +8,7 @@
   NAME     file name without extension, lower-case with hyphens, e.g. ground-floor-plan
   --trim   cut away big white margins (use for drawings, not for renders or photos)
 
-Writes images/PROJECT/NAME.jpg (2400px on the long edge, sRGB, quality 80, all metadata removed,
+Writes images/PROJECT/NAME.jpg (at most 2400px on the long edge, sRGB, quality 80, all metadata removed,
 including phone GPS location) and images/PROJECT/thumbs/NAME.jpg (640px), then prints the line
 to add to that project's `images` list in index.html.
 """
@@ -25,7 +25,7 @@ def sips(*args):
 def size(path):
     out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", path], capture_output=True, text=True).stdout
     v = dict(line.strip().split(": ") for line in out.splitlines()[1:])
-    return int(v["pixelWidth"]), int(v["pixelHeight"])
+    return int(float(v["pixelWidth"])), int(float(v["pixelHeight"]))
 
 
 def ink_box(path, tmp):
@@ -64,8 +64,13 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         work = os.path.join(tmp, "work.jpg")
-        # Resize and convert to sRGB (this also converts CMYK print files).
-        sips("-s", "format", "jpeg", "-s", "formatOptions", "95", "--matchTo", SRGB, "-Z", str(FULL), src, "--out", work)
+        # Convert to sRGB (this also converts CMYK print files) and shrink to 2400px. Small images are never enlarged.
+        try:
+            big = max(size(src)) > FULL
+        except (KeyError, ValueError):
+            big = True
+        shrink = ["-Z", str(FULL)] if big else []
+        sips("-s", "format", "jpeg", "-s", "formatOptions", "95", "--matchTo", SRGB, *shrink, src, "--out", work)
         note = ""
         if trim:
             W, H = size(work)
@@ -73,7 +78,8 @@ def main():
             if box:
                 m = 0.035 * max(W, H)  # keep a small white border
                 x0, y0 = max(0, int(box[0] * W - m)), max(0, int(box[1] * H - m))
-                x1, y1 = min(W, int(box[2] * W + m)), min(H, int(box[3] * H + m))
+                # Stop 1px short of the right and bottom edges: sips silently skips a crop that reaches them.
+                x1, y1 = min(W - 1, int(box[2] * W + m)), min(H - 1, int(box[3] * H + m))
                 if (x1 - x0) * (y1 - y0) < 0.92 * W * H:
                     sips("--cropToHeightWidth", str(y1 - y0), str(x1 - x0), "--cropOffset", str(y0), str(x0), work)
                     note = f" (trimmed {W}x{H} to {x1 - x0}x{y1 - y0})"
