@@ -307,7 +307,9 @@ const PROJECTS = [
       ["dwellings/north-melbourne-detail-section.jpg", "Detail section"],
       ["dwellings/exploded-axonometric.jpg", "Exploded axonometric"],
       ["dwellings/structural-analysis.jpg", "Structural diagram"],
-      ["dwellings/model-03.jpg", "Model"],
+      ["dwellings/occupant-analysis.jpg", "Occupant detail"],
+      ["dwellings/model-05.jpg", "Model"],
+      ["dwellings/model-06.jpg", "Model"],
       "Castlemaine",
       ["dwellings/render-castlemaine.jpg", "Render"],
       ["dwellings/castlemaine-site-plan.jpg", "Site plan"],
@@ -317,10 +319,9 @@ const PROJECTS = [
       ["dwellings/short-section.jpg", "Short section"],
       ["dwellings/detail-section.jpg", "Detail section"],
       ["dwellings/structural-diagram.jpg", "Structural diagram"],
+      ["dwellings/occupant-analysis.jpg", "Occupant detail"],
       ["dwellings/model-01.jpg", "Model"],
       ["dwellings/model-02.jpg", "Model"],
-      ["dwellings/model-05.jpg", "Model"],
-      ["dwellings/model-06.jpg", "Model"],
       "Lerderderg",
       ["dwellings/render-lerderderg.jpg", "Render"],
       ["dwellings/lerderderg-site-plan.jpg", "Site plan"],
@@ -330,9 +331,9 @@ const PROJECTS = [
       ["dwellings/detail-section-02.jpg", "Detail section"],
       ["dwellings/lerderderg-exploded.jpg", "Exploded axonometric"],
       ["dwellings/lerderderg-structure.jpg", "Structural diagram"],
-      ["dwellings/model-04.jpg", "Model"],
-      "All three",
-      ["dwellings/occupant-analysis.jpg", "Occupant analysis"]
+      ["dwellings/occupant-analysis.jpg", "Occupant detail"],
+      ["dwellings/model-03.jpg", "Model"],
+      ["dwellings/model-04.jpg", "Model"]
     ] },
 
   { n: "03", slug: "open-span", title: "Open Span", kind: "Studio D", year: "2025",
@@ -456,13 +457,17 @@ const bySlug = s => PROJECTS.find(p => p.slug === s || p.n === s);
 const thumbOf = f => "images/" + f.replace(/([^/]+)$/, "thumbs/$1");
 // A plain string in a project's images list starts a section; the images after it belong to it.
 // cap is the caption shown in the section; full adds the section name, for places that show it alone.
+// An image may sit in several sections (the same file listed again); it then keeps its plain caption,
+// and the Work grid shows it once.
 const lcFirst = t => /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
 function imgsOf(p) {
   const out = []; let sec = "";
+  const uses = f => p.images.filter(it => Array.isArray(it) && it[0] === f).length;
   for (const it of p.images) {
     if (typeof it === "string") { sec = it; continue; }
     const [f, cap] = it;
-    out.push({ p, k: out.length, src: "images/" + f, thumb: thumbOf(f), cap, sec, full: sec ? `${sec}, ${lcFirst(cap)}` : cap });
+    out.push({ p, k: out.length, src: "images/" + f, thumb: thumbOf(f), cap, sec,
+               full: sec && uses(f) < 2 ? `${sec}, ${lcFirst(cap)}` : cap });
   }
   return out;
 }
@@ -579,7 +584,9 @@ function viewWork() {
     bar("", chip("view:grid", "Grid") + chip("view:slides", "Slides", true), "", "");
     track(i => `${pad(i + 1)}/${pad(PROJECTS.length)}`);
   } else {
-    const items = PROJECTS.flatMap(p => p.images.length ? imgsOf(p) : [{ p, k: -1, src: null, cap: "To come" }]);
+    const seen = new Set();
+    const items = PROJECTS.flatMap(p => p.images.length ? imgsOf(p) : [{ p, k: -1, src: null, cap: "To come" }])
+      .filter(it => !it.src || (!seen.has(it.src) && seen.add(it.src)));
     field(items, it => location.hash = it.k >= 0 ? `#${it.p.slug}/${it.k + 1}` : `#${it.p.slug}`);
     bar(["s", "m", "l"].map(s => chip("size:" + s, s.toUpperCase(), state.size === s)).join(""),
         chip("view:grid", "Grid", true) + chip("view:slides", "Slides"), "", "");

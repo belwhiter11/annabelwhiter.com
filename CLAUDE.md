@@ -43,7 +43,9 @@ All text and images come from the block marked `EDIT HERE` near the top of the `
   - Sections: a plain string in `images` (e.g. `"Castlemaine"`) starts a section, and the images after it belong to it.
     The project page gives each section a title slide, a heading in Thumbnails and a link in the side panel. Captions
     inside a section leave out its name ("Render", not "Castlemaine, render"); the Work grid adds it back.
-    3 Dwellings for a Carpenter uses this for North Melbourne, Castlemaine, Lerderderg and "All three".
+    3 Dwellings for a Carpenter uses this for North Melbourne, Castlemaine and Lerderderg, sorted by her
+    "Labelled Drawings" PDF. To show one image in several sections (the occupant detail is in all three), list it
+    again in each; the Work grid shows it once.
 
 Keep the voice plain and short. The site is meant to read like an architect's portfolio, not an interactive CV.
 Captions are short and factual: "Ground floor plan", "Castlemaine, render", "Model".
