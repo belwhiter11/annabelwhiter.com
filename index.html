@@ -115,6 +115,11 @@
   a.frame.tocome { cursor: pointer; }
   .under { display: flex; justify-content: space-between; gap: 20px; margin-top: 8px; }
   .nextp { justify-content: center; }
+  .slide.sec { justify-content: center; }
+  .slide.sec h2 { font-weight: 400; font-size: 26px; line-height: 1.15; }
+  .field .fhead { grid-column: 1 / -1; font-weight: 400; font-size: 15px; padding: 10px 0 0; }
+  .field .fhead ~ .fhead { padding-top: 40px; }
+  .about .secs a { display: block; }
   .nextp a { display: block; font-size: 26px; line-height: 1.15; }
 
 
@@ -156,6 +161,8 @@
     html.snap { scroll-snap-type: none; }
     .slide { height: auto; padding: 0 0 30px; display: block; }
     .slide:first-child { padding-top: 22px; }
+    .slide.sec { padding: 26px 0 16px; }
+    .slide.sec h2 { font-size: 21px; }
     .unit { width: 100%; }
     #bar { grid-template-columns: auto 1fr auto; column-gap: 12px; }
     #bar .b1, #bar .b4 { display: none; }
@@ -292,36 +299,40 @@ const PROJECTS = [
       "The dwellings put forward an alternative model of architecture. It values process over the finished object and treats stewardship as the opposite of extraction. Sustainability here goes beyond lower carbon or better performance: it means rebuilding the relationship between people and the places they make."
     ],
     images: [
-      ["dwellings/render-castlemaine.jpg", "Castlemaine, render"],
-      ["dwellings/render-north-melbourne.jpg", "North Melbourne, render"],
-      ["dwellings/render-lerderderg.jpg", "Lerderderg, render"],
-      ["dwellings/north-melbourne-site-plan.jpg", "North Melbourne, site plan"],
-      ["dwellings/north-melbourne-ground-floor.jpg", "North Melbourne, ground floor plan"],
+      "North Melbourne",
+      ["dwellings/render-north-melbourne.jpg", "Render"],
+      ["dwellings/north-melbourne-site-plan.jpg", "Site plan"],
+      ["dwellings/north-melbourne-ground-floor.jpg", "Ground floor plan"],
       ["dwellings/elevations.jpg", "Elevations"],
-      ["dwellings/north-melbourne-detail-section.jpg", "North Melbourne, detail section"],
-      ["dwellings/castlemaine-site-plan.jpg", "Castlemaine, site plan"],
+      ["dwellings/north-melbourne-detail-section.jpg", "Detail section"],
+      ["dwellings/exploded-axonometric.jpg", "Exploded axonometric"],
+      ["dwellings/structural-analysis.jpg", "Structural diagram"],
+      ["dwellings/model-03.jpg", "Model"],
+      "Castlemaine",
+      ["dwellings/render-castlemaine.jpg", "Render"],
+      ["dwellings/castlemaine-site-plan.jpg", "Site plan"],
       ["dwellings/site-plan.jpg", "Site plan"],
       ["dwellings/ground-floor-plan-1-50.jpg", "Ground floor plan, 1:50"],
       ["dwellings/section.jpg", "Section"],
-      ["dwellings/section-01.jpg", "Section"],
       ["dwellings/short-section.jpg", "Short section"],
       ["dwellings/detail-section.jpg", "Detail section"],
-      ["dwellings/detail-section-02.jpg", "Detail section"],
-      ["dwellings/lerderderg-site-plan.jpg", "Lerderderg, site plan"],
-      ["dwellings/lerderderg-ground-floor.jpg", "Lerderderg, ground floor plan"],
-      ["dwellings/lerderderg-elevations.jpg", "Lerderderg, elevations"],
-      ["dwellings/lerderderg-exploded.jpg", "Lerderderg, exploded axonometric"],
-      ["dwellings/lerderderg-structure.jpg", "Lerderderg, structural model"],
-      ["dwellings/exploded-axonometric.jpg", "Exploded axonometric"],
-      ["dwellings/structural-analysis.jpg", "Structural analysis"],
       ["dwellings/structural-diagram.jpg", "Structural diagram"],
-      ["dwellings/occupant-analysis.jpg", "Occupant analysis"],
       ["dwellings/model-01.jpg", "Model"],
       ["dwellings/model-02.jpg", "Model"],
-      ["dwellings/model-03.jpg", "Model"],
-      ["dwellings/model-04.jpg", "Model"],
       ["dwellings/model-05.jpg", "Model"],
-      ["dwellings/model-06.jpg", "Model"]
+      ["dwellings/model-06.jpg", "Model"],
+      "Lerderderg",
+      ["dwellings/render-lerderderg.jpg", "Render"],
+      ["dwellings/lerderderg-site-plan.jpg", "Site plan"],
+      ["dwellings/lerderderg-ground-floor.jpg", "Ground floor plan"],
+      ["dwellings/lerderderg-elevations.jpg", "Elevations"],
+      ["dwellings/section-01.jpg", "Section"],
+      ["dwellings/detail-section-02.jpg", "Detail section"],
+      ["dwellings/lerderderg-exploded.jpg", "Exploded axonometric"],
+      ["dwellings/lerderderg-structure.jpg", "Structural diagram"],
+      ["dwellings/model-04.jpg", "Model"],
+      "All three",
+      ["dwellings/occupant-analysis.jpg", "Occupant analysis"]
     ] },
 
   { n: "03", slug: "open-span", title: "Open Span", kind: "Studio D", year: "2025",
@@ -349,7 +360,8 @@ const PROJECTS = [
       ["open-span/internal-elevations.jpg", "Internal elevations"],
       ["open-span/motif.jpg", "Motif, beam and column"],
       ["open-span/motif-detail.jpg", "Motif, detail"],
-      ["open-span/model-01.jpg", "Model, 1:60"]
+      ["open-span/model-01.jpg", "Model, 1:60"],
+      ["open-span/model-02.jpg", "Model, 1:60"]
     ] },
 
   { n: "04", slug: "a-gentle-home", title: "A Gentle Home", kind: "Studio C", year: "2025",
@@ -383,25 +395,21 @@ const PROJECTS = [
       "Structurally, the concrete core thins as it climbs and drops away entirely at the upper levels, freeing up lighter, more efficient hotel floors. The four mechanical levels are expressed as cross-braced bands across the façade, which also break the tower's height into a legible rhythm. The envelope draws on SOM's JTI Headquarters in Geneva for its tight, repetitive façade module."
     ],
     images: [
-      ["skyward/render-street.jpg", "Street view, render"],
-      ["skyward/render-river.jpg", "From the Yarra, render"],
-      ["skyward/render-skyline.jpg", "Skyline, render"],
-      ["skyward/render-facade-01.jpg", "Façade, render"],
       ["skyward/render-facade-02.jpg", "Façade at a mechanical floor, render"],
       ["skyward/render-podium.jpg", "Façade above the podium, render"],
       ["skyward/render-crown.jpg", "Looking up, render"],
-      ["skyward/render-mechanical-floor.jpg", "Mechanical floor, render"],
       ["skyward/site-plan.jpg", "Site plan"],
       ["skyward/site-section.jpg", "Site section"],
       ["skyward/stacking.jpg", "Stacking elevation and floor plans"],
+      ["skyward/typical-plan-and-section.jpg", "Typical office floor plan and section"],
       ["skyward/elevations.jpg", "North and west elevations"],
       ["skyward/structural-sections.jpg", "Structural sections"],
       ["skyward/structural-plans.jpg", "Structural floor plans"],
       ["skyward/facade-details.jpg", "Façade elevations, sections and plans"],
+      ["skyward/facade-general-arrangement.jpg", "Typical office façade"],
+      ["skyward/facade-details-callouts.jpg", "Typical office façade, details"],
       ["skyward/facade-axonometrics.jpg", "Façade axonometrics"],
       ["skyward/axonometric.jpg", "Axonometric"],
-      ["skyward/render-structure.jpg", "Structure, render"],
-      ["skyward/render-whole-tower.jpg", "Whole tower, render"],
       ["skyward/massing-studies.jpg", "Massing studies"],
       ["skyward/shadow-studies.jpg", "Shadow studies"]
     ] }
@@ -451,7 +459,19 @@ const pad = n => String(n).padStart(2, "0");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const bySlug = s => PROJECTS.find(p => p.slug === s || p.n === s);
 const thumbOf = f => "images/" + f.replace(/([^/]+)$/, "thumbs/$1");
-const imgsOf = p => p.images.map(([f, cap], k) => ({ p, k, src: "images/" + f, thumb: thumbOf(f), cap }));
+// A plain string in a project's images list starts a section; the images after it belong to it.
+// cap is the caption shown in the section; full adds the section name, for places that show it alone.
+const lcFirst = t => /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+function imgsOf(p) {
+  const out = []; let sec = "";
+  for (const it of p.images) {
+    if (typeof it === "string") { sec = it; continue; }
+    const [f, cap] = it;
+    out.push({ p, k: out.length, src: "images/" + f, thumb: thumbOf(f), cap, sec, full: sec ? `${sec}, ${lcFirst(cap)}` : cap });
+  }
+  return out;
+}
+const sectionsOf = p => p.images.filter(it => typeof it === "string");
 const CELL = { s: 170, m: 260, l: 480 };
 const state = { size: "m", view: "grid", thumbs: false };
 
@@ -481,9 +501,16 @@ function renderList(current) {
 }
 const hoverList = p => $("#list").querySelectorAll("a").forEach(a => a.classList.toggle("hov", !!p && a.dataset.slug === p.slug));
 function renderAbout(p) {
+  const secs = p ? sectionsOf(p) : [];
   $("#about").innerHTML = p ? `<p class="cap">${esc(p.caption)} ${p.year}.</p>
+    ${secs.length ? `<p class="secs">${secs.map(t => `<a data-go="${esc(t)}">${esc(t)}</a>`).join("")}</p>` : ""}
     ${p.provocation ? `<p>${esc(p.provocation)}</p>` : ""}${(p.body || []).map(t => `<p>${esc(t)}</p>`).join("")}` : "";
 }
+$("#about").onclick = e => {
+  const a = e.target.closest("[data-go]"); if (!a) return;
+  const t = [...main.querySelectorAll("[data-sec]")].find(el => el.dataset.sec === a.dataset.go);
+  if (t) t.scrollIntoView({ behavior: "smooth" });
+};
 $("#foot").innerHTML = `<a href="mailto:${SITE.email}">${SITE.email}</a><br><a href="https://www.instagram.com/${SITE.instagram}/" target="_blank" rel="noopener">@${SITE.instagram}</a>`;
 
 // ---------- Bottom bar ----------
@@ -503,7 +530,7 @@ function showCard(it, fig) {
   const im = fig.querySelector("img");
   card.innerHTML = `<div class="r"><span>${esc(it.p.title)}</span><span>${it.p.year}</span></div>
     <div class="ci">${im ? `<img src="${im.src}" alt="">` : `<div class="tocome"><span>${esc(it.p.title)}</span><span class="m">To come</span></div>`}</div>
-    <div class="r"><span>${esc(it.cap)}</span></div>`;
+    <div class="r"><span>${esc(it.full || it.cap)}</span></div>`;
   card.style.display = "block";
   const r = fig.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
   card.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + "px";
@@ -525,8 +552,9 @@ function track(labelFor) {
 // A field of thumbnails. items: [{p, k, src, thumb, cap}]; k = -1 for a project with no images yet.
 function field(items, onPick) {
   root.classList.remove("snap");
-  main.innerHTML = `<div class="field" data-size="${state.size}" style="--cell:${CELL[state.size]}px">` + items.map((it, i) =>
-    `<figure data-i="${i}">${it.src ? `<div class="fr l"><img src="${it.thumb}" data-cap="${esc(it.cap)}" alt="${esc(it.p.title + ", " + it.cap)}" loading="lazy"></div>`
+  main.innerHTML = `<div class="field" data-size="${state.size}" style="--cell:${CELL[state.size]}px">` + items.map((it, i) => it.head
+    ? `<h2 class="fhead" data-sec="${esc(it.head)}">${esc(it.head)}</h2>`
+    : `<figure data-i="${i}">${it.src ? `<div class="fr l"><img src="${it.thumb}" data-cap="${esc(it.cap)}" alt="${esc(it.p.title + ", " + it.full)}" loading="lazy"></div>`
       : `<div class="fr l tocome"><span>${esc(it.p.title)}</span><span class="m muted">To come</span></div>`}</figure>`).join("") + `</div>`;
   wire(main);
   main.querySelectorAll("figure").forEach(f => {
@@ -568,23 +596,33 @@ function viewProject(p, startAt = 0) {
   const list = imgsOf(p), next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
   const nextLink = `<a href="#${next.slug}">${esc(next.title)} →</a>`;
   if (state.thumbs && list.length) {
-    field(list, it => { state.thumbs = false; viewProject(p, it.k); });
+    const items = list.flatMap((it, i) => it.sec && it.sec !== (list[i - 1] || {}).sec ? [{ head: it.sec }, it] : [it]);
+    field(items, it => { state.thumbs = false; viewProject(p, it.k); });
     bar("", chip("thumbs:off", "Slides") + chip("thumbs:on", "Thumbnails", true), nextLink, "");
     return;
   }
   root.classList.add("snap");
   main.innerHTML = (list.length
-    ? list.map((it, k) => `<section class="slide"><div class="unit">
-        <div class="frame"><img src="${it.src}" data-cap="${esc(it.cap)}" alt="${esc(p.title + ", " + it.cap)}"${k > 1 ? ' loading="lazy"' : ""}></div>
+    ? list.map((it, k) => (it.sec && it.sec !== (list[k - 1] || {}).sec ? `<section class="slide sec" data-sec="${esc(it.sec)}"><h2>${esc(it.sec)}</h2></section>` : "")
+      + `<section class="slide" data-k="${k}"><div class="unit">
+        <div class="frame"><img src="${it.src}" data-cap="${esc(it.cap)}" alt="${esc(p.title + ", " + it.full)}"${k > 1 ? ' loading="lazy"' : ""}></div>
         <div class="under"><span>${esc(it.cap)}</span></div></div></section>`).join("")
     : `<section class="slide"><div class="unit"><div class="frame tocome"><span>${esc(p.title)}</span><span class="m muted">To come</span></div></div></section>`)
     + `<section class="slide nextp"><a href="#${next.slug}">${esc(next.title)} →</a></section>`;
   wire(main);
   const slides = [...main.querySelectorAll(".slide")];
-  main.querySelectorAll(".frame").forEach((f, k) => f.onclick = () => slides[k + 1] && slides[k + 1].scrollIntoView({ behavior: "smooth" }));
+  main.querySelectorAll(".frame").forEach(f => {
+    const nxt = f.closest(".slide").nextElementSibling;
+    f.onclick = () => nxt && nxt.scrollIntoView({ behavior: "smooth" });
+  });
   bar("", list.length ? chip("thumbs:off", "Slides", true) + chip("thumbs:on", "Thumbnails") : "", nextLink, "");
-  track(k => list.length && k < list.length ? `${pad(k + 1)}/${pad(list.length)}` : "");
-  if (startAt > 0 && slides[startAt]) requestAnimationFrame(() => slides[startAt].scrollIntoView());
+  // The counter numbers images only; a section's title slide shows the number of its first image.
+  track(i => {
+    const s = slides[i], k = s && (s.dataset.k ?? (s.nextElementSibling || {}).dataset?.k);
+    return list.length && k != null ? `${pad(+k + 1)}/${pad(list.length)}` : "";
+  });
+  const at = main.querySelector(`.slide[data-k="${startAt}"]`);
+  if (startAt > 0 && at) requestAnimationFrame(() => at.scrollIntoView());
 }
 
 function viewInfo() {

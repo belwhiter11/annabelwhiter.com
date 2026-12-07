@@ -19,7 +19,7 @@ The checklist at the bottom (Still to do) lists what she still needs to supply o
 - `index.html`: the whole site: styles, content and script.
 - `images/<project>/`: full images (2400px on the long edge). `images/<project>/thumbs/`: small copies for the grid.
 - `cv.pdf`: the CV download, printed from the Info page.
-- `tools/add-image.py`: prepares a new image (resize, sRGB, strip GPS, optional white-margin trim, thumbnail).
+- `tools/add-image.py`: prepares a new image (resize, sRGB, strip GPS, thumbnail; it never crops).
 - `tools/check-images.py`: checks every image listed in `index.html` exists with its thumbnail.
 - `tools/make-cv.sh`: reprints `cv.pdf` from the Info page.
 - `logo.svg`: the hand-drawn house logo on its own (for email signatures, folios).
@@ -40,6 +40,10 @@ All text and images come from the block marked `EDIT HERE` near the top of the `
   - `caption`: one plain line under the title (studio, tutors, place)
   - `provocation` (optional) and `body`: the project text, one string per paragraph
   - `images`: `["folder/file.jpg", "Caption"]` pairs. The first image is the cover. An empty list shows a "To come" tile.
+  - Sections: a plain string in `images` (e.g. `"Castlemaine"`) starts a section, and the images after it belong to it.
+    The project page gives each section a title slide, a heading in Thumbnails and a link in the side panel. Captions
+    inside a section leave out its name ("Render", not "Castlemaine, render"); the Work grid adds it back.
+    3 Dwellings for a Carpenter uses this for North Melbourne, Castlemaine, Lerderderg and "All three".
 
 Keep the voice plain and short. The site is meant to read like an architect's portfolio, not an interactive CV.
 Captions are short and factual: "Ground floor plan", "Castlemaine, render", "Model".
@@ -49,12 +53,12 @@ Captions are short and factual: "Ground floor plan", "Castlemaine, render", "Mod
 Use the script (macOS only, it uses the built-in `sips`), once per image:
 
 ```bash
-python3 tools/add-image.py "<source file>" <project-folder> <name> [--trim]
+python3 tools/add-image.py "<source file>" <project-folder> <name>
 ```
 
 - Project folders: `museum`, `dwellings`, `skyward`, `open-span`, `gentle-home`.
 - Name: lower-case with hyphens, e.g. `ground-floor-plan`, `render-street`, `model-01`.
-- Add `--trim` for drawings with big white margins, so they fill the frame. Don't trim renders or photos.
+- Never crop or trim a drawing. Each one is composed on its page, so its white space and borders are part of it.
 - It converts CMYK print files to sRGB, resizes to 2400px, and strips all metadata, including GPS location from
   phone photos. Then it prints the line to paste into the project's `images` list. Write a real caption there.
 
@@ -111,5 +115,5 @@ Settings → Collaborators.
 ## Still to do
 
 - Check the image captions. Most were written from file names.
-- Skyward images were cut from the group's A1 sheets (PDF). Swap in her own exports if she has better ones.
+- Most Skyward drawings were cut from the group's A1 sheets (PDF). The three "Typical office" sheets are her own Module 04 Detailed Design, as whole pages. Swap in her own exports if she has better ones.
 - Check spellings: Programa, Armagh, Lerderderg, Riddell.
